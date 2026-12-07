@@ -31,6 +31,7 @@ export default tseslint.config(
       'test-results',
       'design_handoff_my_subscriptions',
       'dev-dist',
+      'worker/.wrangler',
     ],
   },
   js.configs.recommended,
@@ -58,6 +59,21 @@ export default tseslint.config(
       // Vite plugin virtual modules exist only at build time (typed via tsconfig `types`).
       'import-x/no-unresolved': ['error', { ignore: ['^virtual:'] }],
       'no-console': ['error', { allow: ['warn', 'error'] }],
+    },
+  },
+  {
+    // Imported into the generated Workbox service worker (vite.config.ts → importScripts).
+    files: ['public/push-sw.js'],
+    languageOptions: { globals: globals.serviceworker, sourceType: 'script' },
+  },
+  {
+    // Push server: Cloudflare Workers runtime; the entry module must default-export its handler.
+    files: ['worker/**/*.{ts,mjs}'],
+    languageOptions: { globals: { ...globals.serviceworker, ...globals.node } },
+    rules: {
+      'import-x/no-default-export': 'off',
+      'import-x/no-unresolved': ['error', { ignore: ['^cloudflare:'] }],
+      'no-console': 'off',
     },
   },
   {
