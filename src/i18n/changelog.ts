@@ -12,6 +12,24 @@ export interface Release {
 /** The in-app "What's new", newest first. Keep in step with CHANGELOG.md (English). */
 export const CHANGELOG: readonly Release[] = [
   {
+    version: '1.6.0',
+    date: '2026-12-07',
+    notes: {
+      en: [
+        'Notifications on your phone, even when the app is closed: a reminder before each session and “Did you go?” when it ends. Turn them on in Settings.',
+        'On iPhone, open the app from its Home Screen icon to turn notifications on (iOS 16.4 or newer).',
+      ],
+      uk: [
+        'Сповіщення на телефоні, навіть коли застосунок закритий: нагадування перед заняттям і «Ви були на занятті?», коли воно закінчиться. Увімкніть їх у Налаштуваннях.',
+        'На iPhone відкрийте застосунок з іконки на екрані «Додому», щоб увімкнути сповіщення (iOS 16.4 або новіша).',
+      ],
+      ru: [
+        'Уведомления на телефоне, даже когда приложение закрыто: напоминание перед занятием и «Вы были на занятии?», когда оно закончится. Включите их в Настройках.',
+        'На iPhone откройте приложение с иконки на экране «Домой», чтобы включить уведомления (iOS 16.4 или новее).',
+      ],
+    },
+  },
+  {
     version: '1.5.0',
     date: '2026-10-09',
     notes: {
