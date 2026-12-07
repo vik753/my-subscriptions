@@ -127,7 +127,7 @@ export const ru: Messages = {
   pushBeforeL: 'Перед занятием',
   pushOff: 'Выкл.',
   pushAttendL: 'Спрашивать о посещении',
-  pushAttendSub: 'Когда занятие закончится',
+  pushAttendSub: 'Через 5 минут после конца занятия',
   pushError: 'Не удалось включить уведомления. Проверьте интернет и попробуйте снова',
   pushBefore: (time: string, unpaid: boolean, lastPaid: boolean) =>
     'Начало в ' +

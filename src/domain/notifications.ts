@@ -2,10 +2,13 @@ import { addDays, addMinutes } from './dates'
 import { summarize } from './sessions'
 import type { HHMM, Hobby, ISODate, LocalDateTime, SessionKey } from './types'
 
+/** The attendance question comes a little after the end, once the session is really over. */
+export const ATTENDANCE_DELAY_MINUTES = 5
+
 export interface NotificationOptions {
   /** Minutes before the session start; 0 = no "before" reminders. */
   beforeMinutes: 0 | 15 | 30 | 60
-  /** Ask about attendance when a session ends. */
+  /** Ask about attendance ATTENDANCE_DELAY_MINUTES after a session ends. */
   attendance: boolean
   /** Only notifications whose `at` <= now + horizonDays days. */
   horizonDays: number
@@ -30,7 +33,7 @@ export interface PlannedNotification {
 
 /**
  * System notifications this device should show (decision 2026-12-07): a reminder before each
- * upcoming session and the attendance question when it ends. Only sessions still waiting for
+ * upcoming session and the attendance question 5 minutes after it ends. Only sessions still waiting for
  * a mark qualify; the server just delivers them at `at`, so everything is decided here.
  */
 export const planNotifications = (
@@ -58,8 +61,9 @@ export const planNotifications = (
       if (options.beforeMinutes > 0 && start > now && start <= until)
         planned.push({ kind: 'before', at: start, ...base })
       const end = addMinutes(s.date, s.time, s.dur)
-      if (options.attendance && end > now && end <= until)
-        planned.push({ kind: 'attendance', at: end, ...base })
+      const ask = addMinutes(s.date, s.time, s.dur + ATTENDANCE_DELAY_MINUTES)
+      if (options.attendance && end > now && ask <= until)
+        planned.push({ kind: 'attendance', at: ask, ...base })
     }
   }
   // Stable sort keeps hobby order, session order and "before" ahead of "attendance" on ties.

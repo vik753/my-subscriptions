@@ -4,6 +4,10 @@ User-facing changes, newest first. Versions follow [Semantic Versioning](https:/
 a new feature bumps the minor number, a fix the patch number. The app shows the same list in
 three languages under **About → What's new** (`src/i18n/changelog.ts`) — keep both in step.
 
+## [1.6.1] — 2026-12-07
+
+- The "Did you go?" notification comes 5 minutes after a session ends, not at the very end.
+
 ## [1.6.0] — 2026-12-07
 
 - System notifications (optional, per phone): Settings → _Notifications on this phone_. A reminder
