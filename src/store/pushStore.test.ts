@@ -87,7 +87,7 @@ describe('buildPushItems', () => {
         url: 'hobby/yoga-1',
       },
       {
-        at: new Date(2026, 11, 7, 19, 0).getTime(),
+        at: new Date(2026, 11, 7, 19, 5).getTime(),
         title: 'Yoga',
         body: 'Did you go? Tap to mark it. That was the last paid session — time to renew.',
         tag: 'attendance:yoga-1:2026-12-07',

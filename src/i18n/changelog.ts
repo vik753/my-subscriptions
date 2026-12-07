@@ -12,6 +12,15 @@ export interface Release {
 /** The in-app "What's new", newest first. Keep in step with CHANGELOG.md (English). */
 export const CHANGELOG: readonly Release[] = [
   {
+    version: '1.6.1',
+    date: '2026-12-07',
+    notes: {
+      en: ['The “Did you go?” notification now comes 5 minutes after a session ends.'],
+      uk: ['Сповіщення «Ви були на занятті?» тепер приходить через 5 хвилин після кінця заняття.'],
+      ru: ['Уведомление «Вы были на занятии?» теперь приходит через 5 минут после конца занятия.'],
+    },
+  },
+  {
     version: '1.6.0',
     date: '2026-12-07',
     notes: {

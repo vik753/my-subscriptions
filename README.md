@@ -27,7 +27,7 @@ the Home Screen, and it runs full screen like a regular app, offline too.
 - **Attendance check when the app opens:** past sessions you haven't marked are listed, and you
   answer "Attended" or "Didn't happen".
 - **System notifications (optional, per phone):** a reminder before each session (15, 30 or 60
-  minutes) and the question "Did you go?" when it ends — even when the app is closed. On iPhone
+  minutes) and the question "Did you go?" 5 minutes after it ends — even when the app is closed. On iPhone
   this needs iOS 16.4+ and the app added to the Home Screen.
 - **Payments carry over:** if a session didn't happen or you cancel it, the payment moves to the
   next session. You can also cancel without carrying it over (the session is deducted).

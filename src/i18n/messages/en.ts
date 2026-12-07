@@ -110,7 +110,7 @@ export const en = {
   pushBeforeL: 'Before a session',
   pushOff: 'Off',
   pushAttendL: 'Ask about attendance',
-  pushAttendSub: 'When a session ends',
+  pushAttendSub: '5 minutes after a session ends',
   pushError: 'Couldn’t turn on notifications. Check the connection and try again',
   pushBefore: (time: string, unpaid: boolean, lastPaid: boolean) =>
     'Starts at ' + time + (unpaid ? ' · not paid' : lastPaid ? ' · last paid session' : ''),
