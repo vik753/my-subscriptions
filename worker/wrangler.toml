@@ -1,0 +1,22 @@
+# Push sender for My Subscriptions. Deployed by .github/workflows/deploy.yml.
+name = "my-subscriptions-push"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+# Browsers send CORS requests only from these origins (GitHub Pages, vite dev, vite preview).
+ALLOWED_ORIGINS = "https://vik753.github.io,http://localhost:5173,http://localhost:4173"
+# VAPID "sub" claim: Apple and Google require a contact URL or mailto.
+VAPID_SUBJECT = "https://vik753.github.io/my-subscriptions/"
+
+# One Durable Object keeps every device and its schedule in SQLite and wakes itself with an alarm
+# at the next due notification — no cron, no external database to provision.
+[[durable_objects.bindings]]
+name = "SCHEDULER"
+class_name = "Scheduler"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Scheduler"]

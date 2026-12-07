@@ -1,6 +1,6 @@
 # My Subscriptions
 
-PWA for tracking prepaid class passes (gym, lessons, any hobby). Users are family and friends; installed to the Home Screen by link, no app stores. Google-only: Google Calendar API + Google Drive `appDataFolder`. **No backend server, no push notifications** — attendance is asked when the app opens.
+PWA for tracking prepaid class passes (gym, lessons, any hobby). Users are family and friends; installed to the Home Screen by link, no app stores. Google-only: Google Calendar API + Google Drive `appDataFolder`. Attendance is asked when the app opens. **One small backend, opt-in per phone:** the push server in `worker/` (Cloudflare Worker + Durable Object, user decision 2026-12-07) sends system notifications the app scheduled (`src/domain/notifications.ts` → `src/store/pushStore.ts`).
 
 ## 🗣 Language
 
@@ -27,6 +27,7 @@ npm test            # vitest run (unit)
 npm run test:e2e    # playwright (builds + previews automatically)
 npm run test:coverage  # unit + coverage (src/domain must stay at 100%)
 npm run format      # prettier --write
+cd worker && npm run typecheck && npm test && npm run test:e2e   # push server (own package)
 ```
 
 Run a single test file while iterating: `npx vitest run src/domain/sessions.test.ts`.
@@ -42,6 +43,8 @@ src/
   ui/        reusable presentational components (Button, Card, Sheet, Switch, MonthCalendar, Toast…)
   i18n/      uk/en/ru dictionaries, plural rules, date & money formatting
   theme/     tokens.css (from design tokens), scheme × mode switching
+worker/      push server: stores each phone's notification schedule, sends Web Push at the time
+             (own package.json; deployed by .github/workflows/deploy.yml with Cloudflare secrets)
 ```
 
 Dependency direction (enforced by ESLint `import/no-restricted-paths`): `screens → ui, store, i18n, theme` · `store → domain, services, i18n, theme` · `services → domain` · `theme → i18n` · **`domain → nothing`** (no React, no browser APIs, no `Date.now()` — `today` is always a parameter).
@@ -69,7 +72,7 @@ Never store derived values (`remaining`, statuses, `paid`/`price` totals) — co
 ## Never
 
 - Push to, commit on, or merge into `main`. Never force-push. Never rewrite published history.
-- Add a backend, serverless function, or third-party analytics/tracking.
+- Add a backend, serverless function, or third-party analytics/tracking. The only exception is the push server in `worker/`: it gets notification texts and times only — never payments, prices, Google tokens or other app data — and decides nothing (the app plans every notification).
 - Request Google scopes beyond `calendar.app.created` (+ what it needs) and `drive.appdata`. Never touch the user's other calendars or files.
 - Commit secrets or `.env*` (except `.env.example`). The OAuth client ID lives in `.env.local`.
 - Use `localStorage` for app data (only for tiny UI prefs).

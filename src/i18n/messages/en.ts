@@ -99,6 +99,24 @@ export const en = {
   reminderL: 'Reminder before session',
   reminderSub: 'Sent by Google Calendar',
   minBefore: (n: number) => n + ' min before',
+  pushSection: 'Notifications',
+  pushRow: 'Notifications on this phone',
+  pushSub: 'Before a session and when it ends',
+  pushInstall: 'Add the app to the Home Screen to turn them on',
+  pushUnsupported: 'This browser can’t show notifications',
+  pushDenied: 'Notifications are blocked. Allow them in the phone settings',
+  pushHint:
+    'Session times and hobby names are kept on the notification server so it can send them on time.',
+  pushBeforeL: 'Before a session',
+  pushOff: 'Off',
+  pushAttendL: 'Ask about attendance',
+  pushAttendSub: 'When a session ends',
+  pushError: 'Couldn’t turn on notifications. Check the connection and try again',
+  pushBefore: (time: string, unpaid: boolean, lastPaid: boolean) =>
+    'Starts at ' + time + (unpaid ? ' · not paid' : lastPaid ? ' · last paid session' : ''),
+  pushAttend: (lastPaid: boolean) =>
+    'Did you go? Tap to mark it.' +
+    (lastPaid ? ' That was the last paid session — time to renew.' : ''),
   emptyTitle: 'No passes yet',
   emptyBody: 'Add your first hobby — sessions will appear in Google Calendar',
   addHobby: 'Add hobby',

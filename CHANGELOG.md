@@ -4,6 +4,14 @@ User-facing changes, newest first. Versions follow [Semantic Versioning](https:/
 a new feature bumps the minor number, a fix the patch number. The app shows the same list in
 three languages under **About → What's new** (`src/i18n/changelog.ts`) — keep both in step.
 
+## [1.6.0] — 2026-12-07
+
+- System notifications (optional, per phone): Settings → _Notifications on this phone_. A reminder
+  15, 30 or 60 minutes before each session ("· not paid" / "· last paid session" when it matters)
+  and "Did you go?" when it ends — also when the app is closed. Tapping the reminder opens the
+  hobby; tapping the question opens the app to mark attendance. On iPhone: iOS 16.4+ and the app
+  on the Home Screen.
+
 ## [1.5.0] — 2026-10-09
 
 - Pay after the fact: _First paid session_ in _Add payment_ also lists sessions that were attended
