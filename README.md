@@ -25,8 +25,10 @@ the Home Screen, and it runs full screen like a regular app, offline too.
 - **Passes at a glance:** for each hobby you see the paid sessions left, the next session and a
   "Renew soon" tag when one is left.
 - **Attendance check when the app opens:** past sessions you haven't marked are listed, and you
-  answer "Attended" or "Didn't happen". There are no push notifications and nothing runs in the
-  background.
+  answer "Attended" or "Didn't happen".
+- **System notifications (optional, per phone):** a reminder before each session (15, 30 or 60
+  minutes) and the question "Did you go?" when it ends — even when the app is closed. On iPhone
+  this needs iOS 16.4+ and the app added to the Home Screen.
 - **Payments carry over:** if a session didn't happen or you cancel it, the payment moves to the
   next session. You can also cancel without carrying it over (the session is deducted).
 - **Move sessions:** move one session, or all following ones, to another day and time.
@@ -99,8 +101,22 @@ Settings):
    - **Calendar:** only the app's own "My Subscriptions" calendar. Your other calendars stay private.
    - **Google Drive:** only the app's hidden folder. Your files stay private.
 
-The app has no server. Your data stays on your device and, if you choose, in your own Google
-account; nobody else, including the author, can see it.
+Your data stays on your device and, if you choose, in your own Google account; nobody else,
+including the author, can see it. The only exception is optional system notifications (below).
+
+## System notifications (optional)
+
+Settings → **Notifications on this phone**. Each phone turns them on separately:
+
+1. iPhone: open the app from its **Home Screen icon** (iOS 16.4 or newer). In a Safari tab the
+   switch is not available — Apple allows notifications only for apps on the Home Screen.
+2. Turn the switch on and tap **Allow** when the phone asks.
+3. Pick the reminder time (or _Off_) and whether to be asked about attendance when a session ends.
+
+To send notifications while the app is closed, the app keeps the next six weeks of notification
+texts and times on a small notification server (a Cloudflare Worker, [`worker/`](worker/)). It
+gets no payments, prices or Google data. The schedule is refreshed every time you open the app.
+Turn notifications off and the server forgets your phone.
 
 ## How to use
 
@@ -226,8 +242,9 @@ Tap ⚙️ on the Home screen:
 
 ## Privacy
 
-The app has no server and no analytics; by default data never leaves your device. Google access is
-opt-in per hobby and limited to the app's own calendar and hidden Drive folder. Full text:
+No analytics; by default data never leaves your device. Google access is
+opt-in per hobby; system notifications are opt-in per phone (their texts and times go to the
+notification server) and limited to the app's own calendar and hidden Drive folder. Full text:
 [Privacy Policy](https://vik753.github.io/my-subscriptions/privacy.html) ·
 [About the app](https://vik753.github.io/my-subscriptions/home.html).
 

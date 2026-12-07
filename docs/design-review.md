@@ -61,6 +61,12 @@ All items of `docs/design-brief-pwa.md` are covered. The brief is now historical
     - Text: attended → "Attended · paid" / "Attended · unpaid"; forfeit → "Cancelled · deducted" (covered, as before) / "Cancelled · unpaid". Paid / unpaid future sessions are unchanged.
     - Existing attended events get the new text on the next sync (one update each, `sendUpdates=none`).
 
+22. **System notifications** (user decision 2026-12-07; replaces "no push notifications" for phones that opt in). Settings → _Notifications_ (shown only when the build has a push server): _Notifications on this phone_ switch (per phone, not backed up), then _Before a session_ (Off / 15 / 30 / 60 min, default 30) and _Ask about attendance_ (default on).
+    - Plan (`planNotifications`): every session with no mark whose end is still ahead gets a reminder `beforeMinutes` before its start (only if that time is still ahead) and the attendance question at its end; next 6 weeks, at most 300, earliest first.
+    - Texts: title = hobby name; reminder "Starts at 18:00", with " · not paid" or " · last paid session"; question "Did you go? Tap to mark it.", plus "That was the last paid session — time to renew." for the last paid one. A reminder opens the hobby; the question opens the app, whose open check asks about the session.
+    - The app re-uploads the schedule on launch, on every data change, on return to the front and when back online; the server (`worker/`) only delivers. A phone that does not open the app keeps getting notifications for up to 6 weeks; a mark made on another phone reaches this phone's schedule only when it opens.
+    - iPhone: iOS 16.4+, app on the Home Screen; in a Safari tab the row says to install the app first.
+
 ## Accessibility adjustments (stage 11)
 
 - **Light-mode secondary text.** `neutral-400` / `neutral-500` in all four light schemes measured 4.0:1 / 2.6:1 on `--color-bg` (WCAG AA needs 4.5:1). Darkened to L 0.50 / 0.535 (≥ 4.6:1); dark modes unchanged. Checked by `e2e/a11y.spec.ts` (axe, WCAG 2 A/AA, every screen, light + dark).

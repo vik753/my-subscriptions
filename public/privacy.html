@@ -75,7 +75,10 @@
 
       <h2>Summary</h2>
       <ul>
-        <li>The app has <strong>no server</strong>. It runs entirely in your browser.</li>
+        <li>
+          The app runs in your browser. Its only server is the optional
+          <strong>notification server</strong>, used only if you turn on notifications.
+        </li>
         <li>By default your data is stored <strong>only on your device</strong>.</li>
         <li>
           Google Calendar and Google Drive are <strong>optional</strong>, chosen per hobby. Only
@@ -92,6 +95,18 @@
         Your hobbies (name, schedule, sessions, attendance marks, payments), the app settings
         (language, theme, color scheme, reminder time) and the sync state are stored in your
         browser's local storage (IndexedDB). They stay on your device until you delete them.
+      </p>
+
+      <h2>System notifications (only if you turn them on)</h2>
+      <p>
+        If you turn on <em>Notifications on this phone</em> in Settings, the app sends the app's
+        notification server (a Cloudflare Worker run by the author) what it needs to show them on
+        time: the notification texts (hobby name, session time, “not paid” / “last paid session”),
+        the times to show them for the next six weeks, and your browser's push address and keys. The
+        server sends each notification through your browser's push service (Apple, Google, Mozilla
+        or Microsoft) and then deletes it. No Google data, payments or prices are sent. Turn
+        notifications off and the server deletes everything about your phone; a phone that has not
+        opened the app for 90 days is deleted automatically.
       </p>
 
       <h2>Google user data (only if you turn it on)</h2>
