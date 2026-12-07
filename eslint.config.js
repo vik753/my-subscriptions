@@ -72,7 +72,9 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.serviceworker, ...globals.node } },
     rules: {
       'import-x/no-default-export': 'off',
-      'import-x/no-unresolved': ['error', { ignore: ['^cloudflare:'] }],
+      // worker/ has its own package.json: its modules are not installed by the root `npm ci`
+      // (CI lint job); `tsc` in worker/ checks the imports instead.
+      'import-x/no-unresolved': 'off',
       'no-console': 'off',
     },
   },
