@@ -15,7 +15,50 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Push server (worker/). Runs only when the Cloudflare secrets exist; without them the app
+  # is built without notifications, exactly as before.
+  push-server:
+    name: Deploy push server
+    runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.url.outputs.url }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v7
+        if: env.CLOUDFLARE_API_TOKEN != ''
+      - uses: actions/setup-node@v7
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npm ci
+      # A failed server deploy must not hold back the app itself (it works without the server).
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        continue-on-error: true
+        run: npx wrangler deploy
+      # The public URL is <worker>.<account subdomain>.workers.dev; ask Cloudflare for the subdomain.
+      - id: url
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          subdomain=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" \
+            | jq -r '.result.subdomain // empty')
+          if [ -z "$subdomain" ]; then
+            echo "::warning::No workers.dev subdomain yet: open Workers & Pages in the Cloudflare dashboard once."
+            exit 0
+          fi
+          name=$(sed -n 's/^name = "\(.*\)"/\1/p' wrangler.toml | head -n 1)
+          echo "url=https://$name.$subdomain.workers.dev" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: push-server
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -27,6 +70,8 @@ jobs:
       - run: npm run build
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          # A repo variable wins (e.g. a custom domain); otherwise the URL of the deployed worker.
+          VITE_PUSH_API_URL: ${{ vars.VITE_PUSH_API_URL || needs.push-server.outputs.url }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

@@ -45,3 +45,22 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  worker:
+    name: Push server · Typecheck · Unit · End-to-end
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      # Real Worker + Durable Object in workerd, a fake push service and a fake browser.
+      - run: npm run test:e2e
