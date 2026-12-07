@@ -1,7 +1,10 @@
 import {
   ArrowsClockwise,
   Bell,
+  BellRinging,
   CalendarBlank,
+  CheckSquare,
+  Clock,
   CaretLeft,
   DownloadSimple,
   GoogleLogo,
@@ -19,6 +22,7 @@ import { useAuth } from '../../store/authStore'
 import { localClock } from '../../store/clock'
 import { useFlow } from '../../store/flowStore'
 import { useInstall } from '../../store/installStore'
+import { pushConfigured, pushSupport, usePush, type BeforeMinutes } from '../../store/pushStore'
 import { useSyncState } from '../../store/syncState'
 import { useSync } from '../../store/syncStore'
 import { useToast } from '../../store/toastStore'
@@ -54,6 +58,8 @@ export function Settings() {
   const sync = useSyncState()
   const lastSync = useSync((s) => s.lastSync)
   const standalone = useInstall((s) => s.standalone)
+  const ios = useInstall((s) => s.ios)
+  const push = usePush()
   const open = useFlow((s) => s.open)
   const toast = useToast((s) => s.show)
 
@@ -72,6 +78,23 @@ export function Settings() {
     if (sync === 'reauth') return signIn()
     if (sync === 'offline') return toast(t.tOffline)
     if (await useSync.getState().run()) toast(t.tSynced)
+  }
+
+  const support = pushSupport(ios, standalone)
+  const pushOn = push.prefs.enabled && push.permission === 'granted'
+  const pushSub =
+    support === 'needs-install'
+      ? t.pushInstall
+      : support === 'unsupported'
+        ? t.pushUnsupported
+        : push.permission === 'denied'
+          ? t.pushDenied
+          : t.pushSub
+
+  const togglePush = async (on: boolean) => {
+    if (!on) return push.disable()
+    if (await push.enable()) return
+    toast(usePush.getState().permission === 'denied' ? t.pushDenied : t.pushError)
   }
 
   return (
@@ -157,6 +180,55 @@ export function Settings() {
           </>
         )}
       </ListSection>
+
+      {pushConfigured() && (
+        <ListSection title={t.pushSection} hint={pushOn ? t.pushHint : undefined}>
+          <ListRow
+            icon={<BellRinging />}
+            label={t.pushRow}
+            sub={pushSub}
+            chevron={support === 'needs-install'}
+            onClick={support === 'needs-install' ? () => open({ kind: 'install' }) : undefined}
+            trailing={
+              support !== 'ok' ? undefined : push.busy ? (
+                <Spinner />
+              ) : (
+                <Switch checked={pushOn} onChange={(on) => void togglePush(on)} label={t.pushRow} />
+              )
+            }
+          />
+          {pushOn && (
+            <>
+              <div className={styles.reminder}>
+                <ListRow icon={<Clock />} label={t.pushBeforeL} />
+                <div className={styles.minutes}>
+                  <Segmented
+                    label={t.pushBeforeL}
+                    value={String(push.prefs.beforeMinutes)}
+                    onChange={(v) => push.update({ beforeMinutes: Number(v) as BeforeMinutes })}
+                    options={[
+                      { value: '0', label: t.pushOff },
+                      ...REMINDERS.map((n) => ({ value: String(n), label: t.minBefore(n) })),
+                    ]}
+                  />
+                </div>
+              </div>
+              <ListRow
+                icon={<CheckSquare />}
+                label={t.pushAttendL}
+                sub={t.pushAttendSub}
+                trailing={
+                  <Switch
+                    checked={push.prefs.attendance}
+                    onChange={(attendance) => push.update({ attendance })}
+                    label={t.pushAttendL}
+                  />
+                }
+              />
+            </>
+          )}
+        </ListSection>
+      )}
 
       <ListSection title={t.calendarSection}>
         <ListRow

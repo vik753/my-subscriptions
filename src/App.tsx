@@ -17,6 +17,7 @@ import { useApp } from './store/appStore'
 import { useAuth } from './store/authStore'
 import { runOpenCheck, useFlow } from './store/flowStore'
 import { createIdbMeta, createIdbStorage } from './store/persistence/storage'
+import { startPush } from './store/pushStore'
 import { startSync } from './store/syncStore'
 import { useToast } from './store/toastStore'
 import { useWhatsNew } from './store/whatsNewStore'
@@ -81,6 +82,9 @@ export function App() {
 
   // Google sync; it waits by itself while signed out/offline and only touches opted-in hobbies.
   useEffect(() => (checking ? undefined : startSync(createIdbMeta('sync'))), [checking])
+
+  // System notifications: keep this phone's schedule on the push server up to date.
+  useEffect(() => (ready ? startPush(createIdbMeta('push')) : undefined), [ready])
 
   // Nothing until settings and auth are known — no English flash, no sign-in flicker.
   if (!ready || auth === 'checking') return <main className={styles.shell} aria-busy="true" />

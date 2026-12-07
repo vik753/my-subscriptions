@@ -58,6 +58,8 @@ export default defineConfig(({ command }) => ({
         // Static pages (privacy policy, homepage for Google's OAuth review) and the Search
         // Console verification file are not app routes.
         navigateFallbackDenylist: [/\/(privacy|home|google[0-9a-f]+)\.html$/],
+        // System notifications: push and notification-click handlers (public/push-sw.js).
+        importScripts: ['push-sw.js'],
       },
     }),
   ],
